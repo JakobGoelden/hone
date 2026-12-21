@@ -23,10 +23,10 @@ Use it for any PDF, handout or summary; follow its layout checks (no warnings in
 
 - **owner**: the user. Sets the goal, accepts results, decides on process changes.
 - **maker**: you. Build, check first, report results.
-- **reviewer**: gives the second opinion. Usually the owner, sometimes a colleague.
 - A role is a hat, not a person. Every run has exactly one owner, who has the last word.
-- With AI: the AI is the maker; the user stays owner and reviewer. In a team: many makers and reviewers, one owner.
-- If the owner works alone, they hold all three roles.
+- With AI: the AI is the maker; the user stays owner. In a team: many makers, one owner.
+- There are only these two roles. The owner also does the second check (3.2), and may ask colleagues.
+- If the owner works alone, they hold both roles.
 
 ## Hard rules (strict, never break)
 
@@ -104,11 +104,11 @@ Exits:
 
 - 3.1 Check A (you): every "Done when" met? every KPI measured? result looked at
   (rendered, printed, run)? overflow, empty space, breaks, typos checked?
-- 3.2 Check B (reviewer): ask what works and what does not. Ask for concrete
-  points. Alone: break, then review with fresh eyes.
+- 3.2 Check B (owner): ask what works and what does not. Ask for concrete
+  points. Alone: break, then judge with fresh eyes.
 
 Exits:
-- -> 5 Anchor: all criteria met and reviewer accepts.
+- -> 5 Anchor: all criteria met and the owner accepts.
 - -> 4 Refine: anything not ok.
 
 ## Phase 4 Refine

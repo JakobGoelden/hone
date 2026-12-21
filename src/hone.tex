@@ -32,7 +32,7 @@
 \item \textbf{Section 0:} principles, \textbf{X over Y}. The left side counts more.
 \item \textbf{Sections 1--5:} the phases of one run: what happens, steps, exits.
 \item \textbf{Strength:} strict = always · normal = default · loose = when it pays off.
-\item \textbf{Roles:} owner, maker, reviewer; explained right after the overview.
+\item \textbf{Roles:} owner and maker; explained right after the overview.
 \item \textbf{Source and license:} see the last page.
 \end{itemize}
 \end{karte}
@@ -45,7 +45,7 @@
 \end{falle}
 
 \begin{block}[Five phases, touch-up loop 3 ↔ 4]{Overview}
-\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,
+\begin{Fuellen}\begin{tikzpicture}[x=1cm,y=1cm,
   k/.style={circle,draw=ls-linie,fill=ls-fond,minimum size=1.9cm,inner sep=1pt,align=center,font=\small,line width=0.7pt},
   h/.style={k,draw=ls-akzent,line width=1pt},
   m/.style={h,minimum size=1.6cm},
@@ -56,7 +56,7 @@
   \def\R{2.7}
   \node[k] (P) at (90:\R)  {\textbf{1 Clarify}\\[-1pt]{\scriptsize\color{ls-grau}goal, questions,}\\[-3pt]{\scriptsize\color{ls-grau}plan}};
   \node[k] (D) at (0:\R)   {\textbf{2 Build}\\[-1pt]{\scriptsize\color{ls-grau}make it}};
-  \node[h] (C) at (270:\R) {\textbf{3 Check}\\[-1pt]{\scriptsize\color{ls-grau}A maker}\\[-3pt]{\scriptsize\color{ls-grau}B reviewer}};
+  \node[h] (C) at (270:\R) {\textbf{3 Check}\\[-1pt]{\scriptsize\color{ls-grau}A maker}\\[-3pt]{\scriptsize\color{ls-grau}B owner}};
   \node[k] (B) at (180:\R) {\textbf{5 Anchor}\\[-1pt]{\scriptsize\color{ls-grau}lessons, commit,}\\[-3pt]{\scriptsize\color{ls-grau}baseline}};
   \node[m] (A) at (0,0)    {\textbf{4 Refine}\\[-1pt]{\scriptsize\color{ls-grau}fix it}};
   % main ring, clockwise
@@ -85,17 +85,13 @@
   \path (6.5,0); % symmetric width: diagram sits centred
   \lgPruefe{l1}{P, D, A}\lgPruefe{l2}{D, C}\lgPruefe{l3}{C, B, J}\lgPruefe{l5}{B, P}\lgPruefe{ln}{A, C}\lgPruefe{lt}{A, C}
   \lgPruefe{lg}{A, P}\lgPruefe{lp}{B, J, l3}\lgPruefe{lj}{P, B}
-\end{tikzpicture}\end{center}
+\end{tikzpicture}\end{Fuellen}
 \end{block}
 
 \begin{block}[Who does what in a run]{Roles}
-\begin{itemize}
-\item A role is a hat, not a person: one person can wear several, one role can be shared.
-\item Every run has exactly one owner; the owner has the last word.
-\end{itemize}
 \begin{Bloecke}
-\Reihe[hervor=1]{Owner/decides/{Sets goal and criteria (1.1), Accepts the result (3.2), Says \enquote{yes} to process changes (5.4)}, Maker/builds/{Asks and plans with the owner (1), Builds and checks first (2{,} 3.1), Fixes and anchors (4{,} 5)}, Reviewer/judges/{Gives the second opinion (3.2), Names concrete points, Usually the owner or a colleague}}
-\Reihe{Alone/one person/{Wears all three hats, Takes a break before reviewing}, With AI/AI is the maker/{You stay owner and reviewer, The AI proposes; never decides}, Team/one owner/{Makers and reviewers can be many, Only the owner accepts}}
+\Reihe[hervor=1]{Owner/decides/{Sets goal and criteria (1.1), Reviews and accepts the result (3.2), Says \enquote{yes} to process changes (5.4)}, Maker/builds/{Asks and plans with the owner (1), Builds and checks first (2{,} 3.1), Fixes and anchors (4{,} 5)}}
+\Reihe{Alone/one person/{Wears both hats, Takes a break before checking as owner}, With AI/AI is the maker/{You stay owner, The AI proposes; never decides}, Team/one owner/{Many makers possible, Only the owner accepts}}
 \end{Bloecke}
 \end{block}
 
@@ -135,13 +131,13 @@
 → & 1 Clarify & the plan turns out impossible or wrong\\}
 \end{block}
 
-\Nr{3}\begin{block}[First the maker, then the reviewer]{Check}
+\Nr{3}\begin{block}[First the maker, then the owner]{Check}
 \Was{\item A: the maker tests against the criteria and looks at the real result.
-\item B: the reviewer (owner or colleague) judges.
-\item Alone: take a break, then review with fresh eyes.}
+\item B: the owner judges (and may ask a colleague).
+\item Alone: take a break, then judge with fresh eyes.}
 \Punkt{3.1}{Check A: test it yourself}{strict · v1}{Against criteria and KPIs, look at the actual result (render, run, print).}
-\Punkt{3.2}{Check B: get an honest review}{normal · v1}{What works, what does not? Concrete points, not \enquote{looks fine}.}
-\Exits{→ & 5 Anchor & all criteria met, reviewer accepts\\
+\Punkt{3.2}{Check B: the owner judges}{normal · v1}{What works, what does not? Concrete points, not \enquote{looks fine}.}
+\Exits{→ & 5 Anchor & all criteria met, owner accepts\\
 → & 4 Refine & anything not ok\\}
 \end{block}
 

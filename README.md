@@ -8,8 +8,8 @@ Works with AI, with people, or alone on paper.
                           3 Check <-> 4 Refine  (touch-up loop; big change -> 1 Clarify)
 ```
 
-- **Five phases:** Clarify (goal, questions, plan), Build, Check (maker, then reviewer), Refine, Anchor (lessons, commit, pull the baseline along).
-- **Three roles:** owner decides, maker builds, reviewer judges. Alone, you are all three.
+- **Five phases:** Clarify (goal, questions, plan), Build, Check (maker, then owner), Refine, Anchor (lessons, commit, pull the baseline along).
+- **Two roles:** owner decides and accepts, maker builds. Alone, you wear both hats.
 - **One hard rule (5.4):** the maker never changes the process; it proposes, the owner says "yes".
 
 ## Contents
