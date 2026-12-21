@@ -5,7 +5,7 @@ Works with AI, with people, or alone on paper.
 
 ```
 1 Clarify -> 2 Build -> 3 Check -> 5 Anchor -> 1 Clarify (new baseline)
-                          3 Check <-> 4 Refine  (touch-up loop; big change -> 1 Clarify)
+                          3 Check <-> 4 Refine  (touch-up loop; big change -> restart at 1, work so far = input)
 ```
 
 - **Five phases:** Clarify (goal, questions, plan), Build, Check (maker, then owner), Refine, Anchor (lessons, commit, pull the baseline along).

@@ -32,73 +32,13 @@
 \item \textbf{Section 0:} principles, \textbf{X over Y}. The left side counts more.
 \item \textbf{Sections 1--5:} the phases of one run: what happens, steps, exits.
 \item \textbf{Strength:} strict = always · normal = default · loose = when it pays off.
-\item \textbf{Roles:} owner and maker; explained right after the overview.
 \item \textbf{Source and license:} see the last page.
 \end{itemize}
 \end{karte}
-\begin{falle}[Rule]
-\textbf{5.4:} The maker never changes manifesto, checklists or templates alone.
-\begin{itemize}
-\item Propose: point, old → new, reason.
-\item Apply only after the owner's explicit \enquote{yes}.
-\end{itemize}
-\end{falle}
-
-\begin{block}[Five phases, touch-up loop 3 ↔ 4]{Overview}
-\begin{Fuellen}\begin{tikzpicture}[x=1cm,y=1cm,
-  k/.style={circle,draw=ls-linie,fill=ls-fond,minimum size=2.15cm,inner sep=1pt,align=center,font=\small,line width=0.7pt},
-  o/.style={k,draw=ls-akzent,line width=1pt,fill=ls-akzent!22!ls-fond},% owner phase
-  m/.style={k,minimum size=1.7cm},% maker phase (smaller: inner loop)
-  r/.style={draw=ls-linie,fill=ls-fond,rounded corners=2pt,minimum width=2.6cm,minimum height=1.05cm,align=center,font=\small},
-  p/.style={lg pfeil,line width=0.8pt},
-  s/.style={lg pfeil,-{Stealth[length=6pt]},ls-text!75!ls-seite,line width=1.3pt},
-  l/.style={font=\scriptsize,text=ls-grau,fill=ls-seite,inner sep=1.5pt,align=center}]
-  \def\R{2.7}
-  \node[o] (P) at (90:\R)  {\textbf{1 Clarify}\\[-1pt]{\scriptsize\color{ls-grau}goal, questions,}\\[-3pt]{\scriptsize\color{ls-grau}plan}};
-  \node[k] (D) at (0:\R)   {\textbf{2 Build}\\[-1pt]{\scriptsize\color{ls-grau}make it}};
-  \node[o] (C) at (270:\R) {\textbf{3 Check}\\[-1pt]{\scriptsize\color{ls-grau}judge,}\\[-3pt]{\scriptsize\color{ls-grau}accept}};
-  \node[k,path picture={\fill[ls-akzent!22!ls-fond] (path picture bounding box.north west) rectangle (path picture bounding box.south);}] (B) at (180:\R) {\textbf{5 Anchor}\\[-1pt]{\scriptsize\color{ls-grau}lessons, commit,}\\[-3pt]{\scriptsize\color{ls-grau}baseline}};
-  \node[m] (A) at (0,0)    {\textbf{4 Refine}\\[-1pt]{\scriptsize\color{ls-grau}fix it}};
-  % Anchor: owner border on the left half
-  \draw[ls-akzent,line width=1pt] let \p1=($(B.north)-(B.center)$) in ($(B.center)+(0,\y1-0.35pt)$) arc[start angle=90,end angle=270,radius=\y1-0.35pt];
-  % legend
-  \node[o,minimum size=0.42cm,inner sep=0pt] (LO) at (4.6,-3.0) {};
-  \node[l,anchor=west] (LOt) at (4.9,-3.0) {owner};
-  \node[k,minimum size=0.42cm,inner sep=0pt] (LM) at (4.6,-3.6) {};
-  \node[l,anchor=west] (LMt) at (4.9,-3.6) {maker};
-  % main ring, clockwise
-  % ring edges start and end on the node borders (TikZ clips them), same gap everywhere
-  \draw[p] (P) to[bend left=38] (D);
-  \draw[p] (D) to[bend left=38] (C);
-  \draw[p] (C) to[bend left=38] (B);
-  \draw[p] (B) to[bend left=38] (P);
-  \node[l] (l1) at (45:\R+1.0) {plan\\agreed};
-  \node[l] (l2) at (-45:\R+1.0) {result\\ready};
-  \node[l] (l3) at (-135:\R+1.0) {accepted};
-  \node[l] (l5) at (135:\R+1.0) {new\\baseline};
-  % touch-up loop between Check and Refine
-  \draw[s] (C.128) .. controls (-1.35,-1.75) .. (A.205);
-  \draw[s] (A.335) .. controls (1.35,-1.75) .. (C.52);
-  \node[l,anchor=east] (ln) at (-1.2,-1.05) {not ok};
-  \node[l,anchor=west] (lt) at (1.2,-1.05) {touch-up};
-  % big change: back to Clarify
-  \draw[p,dashed] (A.north) -- (P.south);
-  \node[l,anchor=west] (lg) at (0.12,1.15) {big change:\\re-clarify};
-  % process change: only with "yes"
-  \node[r,draw=ls-warn] (J) at (-4.85,-2.2) {\textbf{Proposal}\\[-1pt]{\scriptsize\color{ls-grau}only with \enquote{yes} (5.4)}};
-  \draw[p] (B.west) -| node[l,pos=0.75,left] (lp) {process\\change?} (J.north);
-  \draw[p,dashed] (J.west) -- ++(-0.3,0) |- node[l,pos=0.75,above] (lj) {\enquote{yes}: applies from the next run} ([yshift=4mm]P.north) -- (P.north);
-  \lgGerade{A.north}{P.south}
-  \path (6.5,0); % symmetric width: diagram sits centred
-  \lgPruefe{l1}{P, D, A}\lgPruefe{l2}{D, C}\lgPruefe{l3}{C, B, J}\lgPruefe{l5}{B, P}\lgPruefe{ln}{A, C}\lgPruefe{lt}{A, C}
-  \lgPruefe{lg}{A, P}\lgPruefe{LOt}{l2, C, D}\lgPruefe{LMt}{l2, C}\lgPruefe{lp}{B, J, l3}\lgPruefe{lj}{P, B}
-\end{tikzpicture}\end{Fuellen}
-\end{block}
-
 \begin{block}[Who does what in a run]{Roles}
 \begin{Bloecke}
-\Reihe[hervor=1]{Owner//{Sets goal and criteria (1.1), Reviews and accepts the result (3.2), Says \enquote{yes} to process changes (5.4)}, Maker//{Asks and plans with the owner (1), Builds and checks first (2{,} 3.1), Fixes and anchors (4{,} 5)}}
-\Reihe{Alone//{Wears both hats}, With AI//{You stay owner, The AI proposes; never decides}, Team//{Many makers possible, Only the owner accepts}}
+\Reihe[hervor=1]{Owner//{Sets goal and criteria (1.1), Accepts the result (3.2), Says \enquote{yes} to process changes (5.4)}, Maker//{Plans with the owner (1), Builds and checks first (2{,} 3.1), Fixes and anchors (4{,} 5)}}
+\Reihe{Alone//{Wears both hats}, With AI//{AI is the maker, Never decides}, Team//{Many makers, One owner}}
 \end{Bloecke}
 \end{block}
 
@@ -113,10 +53,62 @@
 \Punkt{0.6}{Reusable over one-off}{loose · v1}{What is needed twice becomes a template, a building block or a rule.}
 \end{block}
 
+\begin{block}[Five phases, touch-up loop 3 ↔ 4]{Overview}
+\begin{Fuellen}\begin{tikzpicture}[x=1cm,y=1cm,
+  k/.style={circle,draw=ls-linie,fill=ls-fond,minimum size=2.15cm,inner sep=1pt,align=center,font=\small,line width=0.7pt},
+  o/.style={k,draw=ls-akzent,line width=1pt,fill=ls-akzent!22!ls-fond},% owner phase
+  m/.style={k,minimum size=1.7cm},% maker phase (smaller: inner loop)
+  r/.style={draw=ls-linie,fill=ls-fond,rounded corners=2pt,minimum width=2.6cm,minimum height=1.05cm,align=center,font=\small},
+  p/.style={lg pfeil,line width=0.8pt},
+  s/.style={lg pfeil,-{Stealth[length=6pt]},ls-text!75!ls-seite,line width=1.3pt},
+  l/.style={font=\scriptsize,text=ls-grau,fill=ls-seite,inner sep=1.5pt,align=center}]
+  \def\R{3.0}
+  \node[o] (P) at (90:\R)  {\textbf{1 Clarify}\\[-1pt]{\scriptsize\color{ls-grau}goal, questions,}\\[-3pt]{\scriptsize\color{ls-grau}plan}};
+  \node[k] (D) at (0:\R)   {\textbf{2 Build}\\[-1pt]{\scriptsize\color{ls-grau}make it}};
+  \node[o] (C) at (270:\R) {\textbf{3 Check}\\[-1pt]{\scriptsize\color{ls-grau}judge,}\\[-3pt]{\scriptsize\color{ls-grau}accept}};
+  \node[k,path picture={\fill[ls-akzent!22!ls-fond] (path picture bounding box.north west) rectangle (path picture bounding box.south);}] (B) at (180:\R) {\textbf{5 Anchor}\\[-1pt]{\scriptsize\color{ls-grau}lessons, commit,}\\[-3pt]{\scriptsize\color{ls-grau}baseline}};
+  \node[m] (A) at (0,0)    {\textbf{4 Refine}\\[-1pt]{\scriptsize\color{ls-grau}fix it}};
+  % Anchor: owner border on the left half
+  \draw[ls-akzent,line width=1pt] let \p1=($(B.north)-(B.center)$) in ($(B.center)+(0,\y1-0.35pt)$) arc[start angle=90,end angle=270,radius=\y1-0.35pt];
+  % legend
+  \node[o,minimum size=0.42cm,inner sep=0pt] (LO) at (4.6,-3.3) {};
+  \node[l,anchor=west] (LOt) at (4.9,-3.3) {owner};
+  \node[k,minimum size=0.42cm,inner sep=0pt] (LM) at (4.6,-3.9) {};
+  \node[l,anchor=west] (LMt) at (4.9,-3.9) {maker};
+  % main ring, clockwise
+  % ring edges start and end on the node borders (TikZ clips them), same gap everywhere
+  \draw[p] (P) to[bend left=38] (D);
+  \draw[p] (D) to[bend left=38] (C);
+  \draw[p] (C) to[bend left=38] (B);
+  \draw[p] (B) to[bend left=38] (P);
+  \node[l] (l1) at (45:\R+1.0) {plan\\agreed};
+  \node[l] (l2) at (-45:\R+1.0) {result\\ready};
+  \node[l] (l3) at (-135:\R+1.0) {accepted};
+  \node[l] (l5) at (135:\R+1.0) {new\\baseline};
+  % touch-up loop between Check and Refine
+  \draw[s] (C.128) .. controls (-1.45,-1.95) .. (A.205);
+  \draw[s] (A.335) .. controls (1.45,-1.95) .. (C.52);
+  \node[l,anchor=east] (ln) at (-1.3,-1.2) {not ok};
+  \node[l,anchor=west] (lt) at (1.3,-1.2) {touch-up};
+  % big change: restart at Clarify, the work so far is only an input
+  \draw[p,dashed] (A.north) -- (P.south);
+  \node[l,anchor=west] (lg) at (0.12,1.4) {big change: restart\\work so far = input};
+  % process change: only with "yes"
+  \node[r,draw=ls-warn] (J) at (-5.1,-2.1) {\textbf{Proposal}\\[-1pt]{\scriptsize\color{ls-grau}only with \enquote{yes} (5.4)}};
+  \draw[p] (B.west) -| node[l,pos=0.75,left] (lp) {process\\change?} (J.north);
+  \draw[p,dashed] (J.west) -- ++(-0.3,0) |- node[l,pos=0.75,above] (lj) {\enquote{yes}: applies from the next run} ([yshift=4mm]P.north) -- (P.north);
+  \lgGerade{A.north}{P.south}
+  \path (6.75,0); % symmetric width: diagram sits centred
+  \lgPruefe{l1}{P, D, A}\lgPruefe{l2}{D, C}\lgPruefe{l3}{C, B, J}\lgPruefe{l5}{B, P}\lgPruefe{ln}{A, C}\lgPruefe{lt}{A, C}
+  \lgPruefe{lg}{A, P, D}\lgPruefe{LOt}{l2, C, D}\lgPruefe{LMt}{l2, C}\lgPruefe{lp}{B, J, l3}\lgPruefe{lj}{P, B}
+\end{tikzpicture}\end{Fuellen}
+\end{block}
+
 \Nr{1}\begin{block}[Goal, questions, plan]{Clarify}
 \Was{\item Owner and maker agree on what \enquote{done} means, before anything is built.
 \item Open questions are asked now, not discovered later.
-\item Ends with a short plan both have seen.}
+\item Ends with a short plan both have seen.
+\item Earlier work (a baseline or a restarted run) is input, not a fixed base.}
 \Punkt{1.1}{Write the goal in one sentence}{strict · v1}{Plus \enquote{Done when \dots}: 1--3 acceptance criteria.}
 \Punkt{1.2}{Ask before assuming}{normal · v1}{Standard question list plus 1--3 own questions.}
 \Unter{1.2.1}{Recommend, don't just ask.}{Pre-fill answers, recommendation first.}
@@ -135,7 +127,7 @@
 \Punkt{2.2}{Work in large blocks}{normal · v1}{Work through, report results; interrupt only for a real decision.}
 \Punkt{2.3}{Note what you notice}{loose · v1}{Problems outside the goal go on a list, not into this run.}
 \Exits{→ & 3 Check & all plan steps done\\
-→ & 1 Clarify & the plan turns out impossible or wrong\\}
+→ & 1 Clarify & plan impossible or wrong: restart, work so far is input\\}
 \end{block}
 
 \Nr{3}\begin{block}[First the maker, then the owner]{Check}
@@ -150,19 +142,19 @@
 \Nr{4}\begin{block}[Fix it and decide where to go back]{Refine}
 \Was{\item Only what was criticised changes.
 \item Small change: straight back to Check (touch-up loop).
-\item Big change: back to Clarify.}
+\item Big change: restart at Clarify; the work so far is just another input.}
 \Punkt{4.1}{Fix exactly what was criticised}{normal · v1}{Leave accepted parts alone.}
 \par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt plus 1pt}\Punkt{4.2}{Judge the size of the change}{normal · v1}{}
 \Unter{4.2.1}{Small → touch-up, back to 3.}{Loop 3 ↔ 4, no new run.}
-\Unter{4.2.2}{Big → back to 1.3,}{new goal → 1.1.}
+\Unter{4.2.2}{Big → restart at 1.}{The work so far is input, not a base you must keep.}
 \Unter{4.2.3}{When in doubt:}{if an acceptance criterion changes, it is big.}
 \begin{tabelle}{@{}>{\raggedright}p{0.12\linewidth}>{\raggedright}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
 \tkopf \tk{Size} & \tk{Examples} & \tk{Continue with}\\
 small & details, wording, layout, order & 3 Check (touch-up)\\
-big & goal, audience, scope, form or format & 1.3 (1.1)\\
+big & goal, audience, scope, form or format & 1 Clarify (restart)\\
 \end{tabelle}\end{minipage}\par
 \Exits{↺ & 3 Check & small change (touch-up loop)\\
-→ & 1 Clarify & big change\\}
+→ & 1 Clarify & big change: restart, work so far is input\\}
 \end{block}
 
 \Nr{5}\begin{block}[Lessons learned, lock in the baseline]{Anchor}

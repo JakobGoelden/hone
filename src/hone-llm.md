@@ -46,8 +46,8 @@ Use it for any PDF, handout or summary; follow its layout checks (no warnings in
 ```
 1 Clarify --plan agreed--> 2 Build --result ready--> 3 Check --accepted--> 5 Anchor --new baseline--> 1 Clarify
 3 Check --not ok--> 4 Refine --small change (touch-up)--> 3 Check
-4 Refine --big change--> 1 Clarify
-2 Build --plan impossible--> 1 Clarify
+4 Refine --big change: restart--> 1 Clarify
+2 Build --plan impossible: restart--> 1 Clarify
 5 Anchor --process change?--> Proposal --owner says "yes"--> applies from next run
 ```
 
@@ -59,6 +59,10 @@ Who leads each phase:
 ## Phase 1 Clarify
 
 Goal: owner and maker agree on what "done" means before building.
+
+Inputs: the request, plus any earlier work (the baseline, or the result of a run
+that was restarted from 2 or 4). Earlier work is just another input: use it,
+change it or drop it; it is not a fixed base.
 
 Steps:
 - 1.1 Write the goal in one sentence plus "Done when ..." with 1-3 checkable
@@ -103,7 +107,7 @@ Exits:
 
 Exits:
 - -> 3 Check: all plan steps done.
-- -> 1 Clarify: the plan turns out impossible or wrong.
+- -> 1 Clarify: the plan turns out impossible or wrong (restart, work so far is input).
 
 ## Phase 3 Check
 
@@ -124,13 +128,14 @@ Exits:
 | size | examples | continue with |
 |---|---|---|
 | small | details, wording, layout, order | 3 Check (touch-up loop) |
-| big | goal, audience, scope, form or format | 1.3 (new goal: 1.1) |
+| big | goal, audience, scope, form or format | 1 Clarify (restart) |
 
 When in doubt: if an acceptance criterion changes, it is big.
 
 Exits:
 - -> 3 Check: small change.
-- -> 1 Clarify: big change.
+- -> 1 Clarify: big change. This is a restart: the work so far is just another
+  input for the new Clarify, not something that must be kept.
 
 ## Phase 5 Anchor
 
