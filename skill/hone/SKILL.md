@@ -99,7 +99,7 @@ Exits:
 - 3.1 Check A (you): every "Done when" met? every KPI measured? result looked at
   (rendered, printed, run)? overflow, empty space, breaks, typos checked?
 - 3.2 Check B (owner): ask what works and what does not. Ask for concrete
-  points. Alone: break, then judge with fresh eyes.
+  points.
 
 Exits:
 - -> 5 Anchor: all criteria met and the owner accepts.
