@@ -24,6 +24,8 @@ Use it for any PDF, handout or summary; follow its layout checks (no warnings in
 - **owner**: the user. Sets the goal, accepts results, decides on process changes.
 - **maker**: you. Build, check first, report results.
 - **reviewer**: gives the second opinion. Usually the owner, sometimes a colleague.
+- A role is a hat, not a person. Every run has exactly one owner, who has the last word.
+- With AI: the AI is the maker; the user stays owner and reviewer. In a team: many makers and reviewers, one owner.
 - If the owner works alone, they hold all three roles.
 
 ## Hard rules (strict, never break)
@@ -35,7 +37,7 @@ Use it for any PDF, handout or summary; follow its layout checks (no warnings in
 3. **Check yourself before showing**: test against the criteria, look at the real
    result (render, run, print). Never hand over unchecked work. (3.1)
 4. **You are responsible for what you hand in.** Do not hand in what you cannot
-   explain. Verify facts, numbers and sources. Say what was not checked. (0.2, 0.4)
+   explain. Check everything you hand in: facts, numbers, sources, the result itself. (0.2)
 5. **Ask only about direction, secrets and irreversible steps**; decide details
    yourself. (1.2.2)
 
@@ -146,10 +148,9 @@ Exits:
 - 0.1 Short, checkable loops over big throws.
 - 0.2 Responsibility over origin. 0.2.1 Understanding over copying. 0.2.2 Verified over plausible.
 - 0.3 Substance over volume: no filler, no stock phrases.
-- 0.4 Openness over appearance: say what was made with AI and what was not checked.
-- 0.5 Owner decides over maker proposes.
-- 0.6 Same with or without AI: every step works for people alone, on paper.
-- 0.7 Reusable over one-off: what is needed twice becomes a template or rule.
+- 0.4 Owner decides over maker proposes.
+- 0.5 Same with or without AI: every step works for people alone, on paper.
+- 0.6 Reusable over one-off: what is needed twice becomes a template or rule.
 
 Strength levels: strict = always; normal = default, exceptions need a reason;
 loose = when it pays off.
