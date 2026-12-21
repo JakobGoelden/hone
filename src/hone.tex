@@ -1,0 +1,184 @@
+\documentclass{article}
+\usepackage[english]{babel}
+\usepackage[druck]{lern-luxe}\usepackage{lern-schlicht}\usepackage{lern-grafik}\usepackage[b,hoehenvoll]{lern-charakter}
+\usepackage{array,colortbl,newunicodechar,amssymb,csquotes}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}\newunicodechar{↺}{\ensuremath{\circlearrowleft}}
+\makeatletter
+% \Punkt{No}{Step / principle}{strength · version}{Text}: number on the margin axis
+\newcommand{\Punkt}[4]{\par\addvspace{6pt}\ls@marke{{\bfseries\color{ls-akzent}#1}}\noindent{\bfseries #2}\hfill{\color{ls-grau}\footnotesize #3}\par\nobreak
+  \vspace{1pt}#4\par}
+\newcommand{\Unter}[3]{\par\addvspace{3pt}\ls@marke{{\small\color{ls-akzent}#1}}\noindent{\bfseries\small #2}\enspace\small #3\par\normalsize}
+% \Was{\item ... \item ...}: what happens in this phase, as short bullets (no dense prose)
+\newcommand{\Was}[1]{\begin{itemize}#1\end{itemize}}
+% \Exits{rows}: where the phase hands over; rows: symbol target & condition \\
+\newcommand{\Exits}[1]{\par\nobreak\vspace{8pt}\nobreak\ls@marke{{\footnotesize\bfseries\color{ls-grau}Exits}}\noindent
+  \begin{tabular}{@{}>{\color{ls-akzent}}l@{\enspace}>{\bfseries}l@{\quad}>{\raggedright\arraybackslash}p{0.58\linewidth}@{}}#1\end{tabular}\par}
+\let\wf@titel\ls@titel\def\wf@nr{}
+\newcommand{\Nr}[1]{\gdef\wf@nr{#1}}
+\renewcommand{\ls@titel}[2]{\setcounter{lsschritt}{0}%
+  \noindent\if\relax\detokenize\expandafter{\wf@nr}\relax\else\llap{\raisebox{-3pt}{\tikz\node[fill=ls-akzent,text=ls-seite,minimum height=19pt,minimum width=19pt,inner xsep=3pt,font=\large\bfseries]{\wf@nr};}\hspace{\ls@luft}}\fi
+  {\LARGE\bfseries\color{ls-text}#2}\par\nobreak
+  \if\relax\detokenize{#1}\relax\else{\parskip=0pt\noindent\color{ls-grau}\small\itshape #1\par}\nobreak\fi
+  \vspace{6pt}\nobreak\gdef\wf@nr{}}
+\makeatother
+\AtBeginDocument{\hyphenpenalty=50\relax}
+\begin{document}
+\lsAnhang[Hone rules for an AI maker (machine-readable)]{hone-llm.md}
+\Kopf{Hone}{Manifesto · v2 · draft}{Five steps for any larger piece of work: documents, templates, code, studying. With AI, with people, or alone on paper.}
+
+\begin{karte}[How to read this]
+\begin{itemize}
+\item \textbf{Section 0:} principles, \textbf{X over Y}. The left side counts more.
+\item \textbf{Sections 1--5:} the phases of one run: what happens, steps, exits.
+\item \textbf{Strength:} strict = always · normal = default · loose = when it pays off.
+\item \textbf{Owner:} sets the goal, accepts, decides on process changes.
+\item \textbf{Maker:} builds and checks first (a person, a team or an AI).
+\item \textbf{Reviewer:} gives the second opinion.
+\item \textbf{Alone:} you are all three. Switch hats, take a break before reviewing.
+\item \textbf{Source and license:} see the last page.
+\end{itemize}
+\end{karte}
+\begin{falle}[Rule]
+\textbf{5.4:} The maker never changes manifesto, checklists or templates alone.
+\begin{itemize}
+\item Propose: point, old → new, reason.
+\item Apply only after the owner's explicit \enquote{yes}.
+\end{itemize}
+\end{falle}
+
+\begin{block}[Five phases, touch-up loop 3 ↔ 4]{Overview}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,
+  k/.style={circle,draw=ls-linie,fill=ls-fond,minimum size=1.9cm,inner sep=1pt,align=center,font=\small,line width=0.7pt},
+  h/.style={k,draw=ls-akzent,line width=1pt},
+  m/.style={h,minimum size=1.6cm},
+  r/.style={draw=ls-linie,fill=ls-fond,rounded corners=2pt,minimum width=2.6cm,minimum height=1.05cm,align=center,font=\small},
+  p/.style={lg pfeil,line width=0.8pt},
+  s/.style={lg pfeil,-{Stealth[length=6pt]},ls-akzent,line width=1.3pt},
+  l/.style={font=\scriptsize,text=ls-grau,fill=ls-seite,inner sep=1.5pt,align=center}]
+  \def\R{2.7}
+  \node[k] (P) at (90:\R)  {\textbf{1 Clarify}\\[-1pt]{\scriptsize\color{ls-grau}goal, questions,}\\[-3pt]{\scriptsize\color{ls-grau}plan}};
+  \node[k] (D) at (0:\R)   {\textbf{2 Build}\\[-1pt]{\scriptsize\color{ls-grau}make it}};
+  \node[h] (C) at (270:\R) {\textbf{3 Check}\\[-1pt]{\scriptsize\color{ls-grau}A maker}\\[-3pt]{\scriptsize\color{ls-grau}B reviewer}};
+  \node[k] (B) at (180:\R) {\textbf{5 Anchor}\\[-1pt]{\scriptsize\color{ls-grau}lessons, commit,}\\[-3pt]{\scriptsize\color{ls-grau}baseline}};
+  \node[m] (A) at (0,0)    {\textbf{4 Refine}\\[-1pt]{\scriptsize\color{ls-grau}fix it}};
+  % main ring, clockwise
+  % ring edges start and end on the node borders (TikZ clips them), same gap everywhere
+  \draw[p] (P) to[bend left=38] (D);
+  \draw[p] (D) to[bend left=38] (C);
+  \draw[p] (C) to[bend left=38] (B);
+  \draw[p] (B) to[bend left=38] (P);
+  \node[l] (l1) at (45:\R+1.0) {plan\\agreed};
+  \node[l] (l2) at (-45:\R+1.0) {result\\ready};
+  \node[l] (l3) at (-135:\R+1.0) {accepted};
+  \node[l] (l5) at (135:\R+1.0) {new\\baseline};
+  % touch-up loop between Check and Refine
+  \draw[s] (C.128) .. controls (-1.35,-1.75) .. (A.205);
+  \draw[s] (A.335) .. controls (1.35,-1.75) .. (C.52);
+  \node[l,anchor=east] (ln) at (-1.2,-1.05) {not ok};
+  \node[l,anchor=west,text=ls-akzent] (lt) at (1.2,-1.05) {touch-up};
+  % big change: back to Clarify
+  \draw[p,dashed] (A.north) -- (P.south);
+  \node[l,anchor=west] (lg) at (0.12,1.35) {big change:\\re-clarify};
+  % process change: only with "yes"
+  \node[r,draw=ls-warn] (J) at (-4.85,-2.2) {\textbf{Proposal}\\[-1pt]{\scriptsize\color{ls-grau}only with \enquote{yes} (5.4)}};
+  \draw[p] (B.west) -| node[l,pos=0.75,left] (lp) {process\\change?} (J.north);
+  \draw[p,dashed] (J.west) -- ++(-0.3,0) |- node[l,pos=0.75,above] (lj) {\enquote{yes}: applies from the next run} ([yshift=4mm]P.north) -- (P.north);
+  \lgGerade{A.north}{P.south}
+  \path (6.5,0); % symmetric width: diagram sits centred
+  \lgPruefe{l1}{P, D, A}\lgPruefe{l2}{D, C}\lgPruefe{l3}{C, B, J}\lgPruefe{l5}{B, P}\lgPruefe{ln}{A, C}\lgPruefe{lt}{A, C}
+  \lgPruefe{lg}{A, P}\lgPruefe{lp}{B, J, l3}\lgPruefe{lj}{P, B}
+\end{tikzpicture}\end{center}
+\end{block}
+
+\Nr{0}\begin{block}[Preamble: holds in every phase]{Principles}
+\Punkt{0.1}{Short, checkable loops over big throws}{strict · v1}{Clarify before building, check before showing, anchor after every run.}
+\Punkt{0.2}{Responsibility over origin}{strict · v1}{What I hand in is my work, whether made by hand, from a template, by a colleague or by an AI. I stand behind it.}
+\Unter{0.2.1}{Understanding over copying.}{Hand in nothing I could not explain myself.}
+\Unter{0.2.2}{Verified over plausible.}{Sounds right is not is right: check facts, numbers and sources.}
+\Punkt{0.3}{Substance over volume}{normal · v1}{One page that carries beats five that get skimmed. No filler, no stock phrases.}
+\Punkt{0.4}{Openness over appearance}{normal · v1}{Say what was made with AI and what was not checked. Name gaps instead of covering them.}
+\Punkt{0.5}{Owner decides over maker proposes}{strict · v1}{Makers deliver drafts, options and checks. Goal, acceptance and process changes are the owner's call.}
+\Punkt{0.6}{Same with or without AI}{normal · v1}{Every step works for people alone, in a team, on paper. AI speeds the process up, it does not replace it.}
+\Punkt{0.7}{Reusable over one-off}{loose · v1}{What is needed twice becomes a template, a building block or a rule.}
+\end{block}
+
+\Nr{1}\begin{block}[Goal, questions, plan]{Clarify}
+\Was{\item Owner and maker agree on what \enquote{done} means, before anything is built.
+\item Open questions are asked now, not discovered later.
+\item Ends with a short plan both have seen.}
+\Punkt{1.1}{Write the goal in one sentence}{strict · v1}{Plus \enquote{Done when \dots}: 1--3 acceptance criteria.}
+\Punkt{1.2}{Ask before assuming}{normal · v1}{Standard question list plus 1--3 own questions.}
+\Unter{1.2.1}{Recommend, don't just ask.}{Pre-fill answers, recommendation first.}
+\Unter{1.2.2}{Decide details yourself.}{Ask only about direction, secrets and irreversible steps.}
+\Punkt{1.3}{Plan the steps and how to measure}{normal · v1}{3--7 steps, measures (KPIs) with a method where useful.}
+\Unter{1.3.1}{Show the plan.}{Goal, criteria and plan in a few lines; the owner nods.}
+\Exits{→ & 2 Build & plan agreed by the owner\\
+↺ & stay & goal or criteria still unclear: ask again\\}
+\end{block}
+
+\Nr{2}\begin{block}[Make it]{Build}
+\Was{\item The maker works through the plan in large blocks.
+\item Everything stays undoable.
+\item The owner hears about results, not progress.}
+\Punkt{2.1}{Make a backup first}{strict · v1}{Git commit, copy or dated version before every change.}
+\Punkt{2.2}{Work in large blocks}{normal · v1}{Work through, report results; interrupt only for a real decision.}
+\Punkt{2.3}{Note what you notice}{loose · v1}{Problems outside the goal go on a list, not into this run.}
+\Exits{→ & 3 Check & all plan steps done\\
+→ & 1 Clarify & the plan turns out impossible or wrong\\}
+\end{block}
+
+\Nr{3}\begin{block}[First the maker, then the reviewer]{Check}
+\Was{\item A: the maker tests against the criteria and looks at the real result.
+\item B: the reviewer (owner or colleague) judges.
+\item Alone: take a break, then review with fresh eyes.}
+\Punkt{3.1}{Check A: test it yourself}{strict · v1}{Against criteria and KPIs, look at the actual result (render, run, print).}
+\Punkt{3.2}{Check B: get an honest review}{normal · v1}{What works, what does not? Concrete points, not \enquote{looks fine}.}
+\Exits{→ & 5 Anchor & all criteria met, reviewer accepts\\
+→ & 4 Refine & anything not ok\\}
+\end{block}
+
+\Nr{4}\begin{block}[Fix it and decide where to go back]{Refine}
+\Was{\item Only what was criticised changes.
+\item Small change: straight back to Check (touch-up loop).
+\item Big change: back to Clarify.}
+\Punkt{4.1}{Fix exactly what was criticised}{normal · v1}{Leave accepted parts alone.}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt plus 1pt}\Punkt{4.2}{Judge the size of the change}{normal · v1}{}
+\Unter{4.2.1}{Small → touch-up, back to 3.}{Loop 3 ↔ 4, no new run.}
+\Unter{4.2.2}{Big → back to 1.3,}{new goal → 1.1.}
+\Unter{4.2.3}{When in doubt:}{if an acceptance criterion changes, it is big.}
+\begin{tabelle}{@{}>{\raggedright}p{0.12\linewidth}>{\raggedright}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\tkopf \tk{Size} & \tk{Examples} & \tk{Continue with}\\
+small & details, wording, layout, order & 3 Check (touch-up)\\
+big & goal, audience, scope, form or format & 1.3 (1.1)\\
+\end{tabelle}\end{minipage}\par
+\Exits{↺ & 3 Check & small change (touch-up loop)\\
+→ & 1 Clarify & big change\\}
+\end{block}
+
+\Nr{5}\begin{block}[Lessons learned, lock in the baseline]{Anchor}
+\Was{\item The accepted result becomes the new baseline: committed and tagged.
+\item Everything that builds on it is pulled along; the next run starts here.
+\item Lessons go into the log; process changes are only proposed.}
+\Punkt{5.1}{Record the lessons}{normal · v1}{One log line plus 1--3 lessons per run.}
+\Punkt{5.2}{Commit the result}{strict · v1}{Git commit and tag (or dated version in the folder). Write what changed and why.}
+\Punkt{5.3}{Pull the baseline along}{normal · v1}{Update what depends on it: templates, shared files, checklists, the noted list from 2.3.}
+\Punkt{5.4}{Propose, don't change}{strict · v1}{Process changes (manifesto, checklists, templates) are proposed and applied only after the owner's \enquote{yes}. Only the owner changes this point.}
+\Unter{5.4.1}{One point per lesson.}{Sharpen or soften exactly one point, version +1.}
+\Punkt{5.5}{Read the log now and then}{loose · v1}{About every 5 runs, look for patterns.}
+\Exits{→ & 1 Clarify & next run, from the new baseline\\
+→ & Proposal & process change, waits for \enquote{yes}\\}
+\end{block}
+
+\begin{block}[Where it lives, who may use it]{About}
+\begin{itemize}
+\item \textbf{Source:} \href{https://github.com/JakobGoelden/hone}{\color{ls-akzent}github.com/JakobGoelden/hone} (PDF, skill, sources).
+\item \textbf{Templates:} \href{https://github.com/JakobGoelden/hone-docs}{\color{ls-akzent}github.com/JakobGoelden/hone-docs}.
+\item \textbf{AI rules:} attached to this PDF as \texttt{hone-llm.md} (machine-readable).
+\item \textbf{License:} CC BY-SA 4.0 (copyleft): share and adapt, with credit, under the same license.
+\item \textbf{Internal use:} free for any person or organisation, also commercially.
+\item \textbf{Other use:} anything beyond that needs the author's written consent (see LICENSE).
+\end{itemize}
+\end{block}
+
+\end{document}

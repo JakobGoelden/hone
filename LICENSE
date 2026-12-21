@@ -1,0 +1,38 @@
+Hone: manifesto, document, rules and skill
+Copyright (c) 2026 Jakob Goelden (github.com/JakobGoelden)
+
+This work (the PDF, its LaTeX sources, the machine-readable rules hone-llm.md
+and the Claude Code skill in skill/hone) is licensed under three parts:
+
+1. PUBLIC LICENSE: CC BY-SA 4.0 (copyleft)
+
+   The work is licensed under the Creative Commons Attribution-ShareAlike 4.0
+   International License (CC BY-SA 4.0):
+   https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+   In short: you may share and adapt the work, also commercially, if you
+   - give appropriate credit (name, link to this repository, note changes), and
+   - distribute your adaptations under the same license (CC BY-SA 4.0).
+
+2. ADDITIONAL PERMISSION: INTERNAL USE
+
+   In addition to part 1, any person or organisation may use, copy and adapt
+   the work for internal purposes, including commercial ones, without the
+   conditions of part 1. "Internal" means: the work or adaptations of it are
+   used only by that person or within that organisation (including its
+   employees and contractors working for it) and are not made available to
+   third parties.
+
+3. OTHER USE: ONLY WITH WRITTEN CONSENT
+
+   Any use not covered by part 1 or part 2 (for example: distributing an
+   adaptation under a different or proprietary license, or without credit)
+   requires the prior written consent of the copyright holder. The copyright
+   holder may grant any use, up to full and unrestricted use, in writing.
+   Ask via github.com/JakobGoelden.
+
+The permissions in part 2 and part 3 are additional permissions under
+section 2(a)(1) and section 7 of CC BY-SA 4.0. Where this file and the
+CC BY-SA 4.0 legal code differ, the more permissive term applies for you.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
