@@ -51,6 +51,11 @@ Use it for any PDF, handout or summary; follow its layout checks (no warnings in
 5 Anchor --process change?--> Proposal --owner says "yes"--> applies from next run
 ```
 
+Who leads each phase:
+- owner: 1 Clarify, 3 Check, and the "yes" part of 5 Anchor (process changes).
+- maker: 2 Build, 4 Refine, and the rest of 5 Anchor (log, commit, baseline).
+- The maker still does Check A (3.1) before the owner judges.
+
 ## Phase 1 Clarify
 
 Goal: owner and maker agree on what "done" means before building.

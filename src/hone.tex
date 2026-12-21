@@ -46,19 +46,26 @@
 
 \begin{block}[Five phases, touch-up loop 3 ↔ 4]{Overview}
 \begin{Fuellen}\begin{tikzpicture}[x=1cm,y=1cm,
-  k/.style={circle,draw=ls-linie,fill=ls-fond,minimum size=1.9cm,inner sep=1pt,align=center,font=\small,line width=0.7pt},
-  h/.style={k,draw=ls-akzent,line width=1pt},
-  m/.style={h,minimum size=1.6cm},
+  k/.style={circle,draw=ls-linie,fill=ls-fond,minimum size=2.15cm,inner sep=1pt,align=center,font=\small,line width=0.7pt},
+  o/.style={k,draw=ls-akzent,line width=1pt,fill=ls-akzent!22!ls-fond},% owner phase
+  m/.style={k,minimum size=1.7cm},% maker phase (smaller: inner loop)
   r/.style={draw=ls-linie,fill=ls-fond,rounded corners=2pt,minimum width=2.6cm,minimum height=1.05cm,align=center,font=\small},
   p/.style={lg pfeil,line width=0.8pt},
-  s/.style={lg pfeil,-{Stealth[length=6pt]},ls-akzent,line width=1.3pt},
+  s/.style={lg pfeil,-{Stealth[length=6pt]},ls-text!75!ls-seite,line width=1.3pt},
   l/.style={font=\scriptsize,text=ls-grau,fill=ls-seite,inner sep=1.5pt,align=center}]
   \def\R{2.7}
-  \node[k] (P) at (90:\R)  {\textbf{1 Clarify}\\[-1pt]{\scriptsize\color{ls-grau}goal, questions,}\\[-3pt]{\scriptsize\color{ls-grau}plan}};
+  \node[o] (P) at (90:\R)  {\textbf{1 Clarify}\\[-1pt]{\scriptsize\color{ls-grau}goal, questions,}\\[-3pt]{\scriptsize\color{ls-grau}plan}};
   \node[k] (D) at (0:\R)   {\textbf{2 Build}\\[-1pt]{\scriptsize\color{ls-grau}make it}};
-  \node[h] (C) at (270:\R) {\textbf{3 Check}\\[-1pt]{\scriptsize\color{ls-grau}A maker}\\[-3pt]{\scriptsize\color{ls-grau}B owner}};
-  \node[k] (B) at (180:\R) {\textbf{5 Anchor}\\[-1pt]{\scriptsize\color{ls-grau}lessons, commit,}\\[-3pt]{\scriptsize\color{ls-grau}baseline}};
+  \node[o] (C) at (270:\R) {\textbf{3 Check}\\[-1pt]{\scriptsize\color{ls-grau}judge,}\\[-3pt]{\scriptsize\color{ls-grau}accept}};
+  \node[k,path picture={\fill[ls-akzent!22!ls-fond] (path picture bounding box.north west) rectangle (path picture bounding box.south);}] (B) at (180:\R) {\textbf{5 Anchor}\\[-1pt]{\scriptsize\color{ls-grau}lessons, commit,}\\[-3pt]{\scriptsize\color{ls-grau}baseline}};
   \node[m] (A) at (0,0)    {\textbf{4 Refine}\\[-1pt]{\scriptsize\color{ls-grau}fix it}};
+  % Anchor: owner border on the left half
+  \draw[ls-akzent,line width=1pt] let \p1=($(B.north)-(B.center)$) in ($(B.center)+(0,\y1-0.35pt)$) arc[start angle=90,end angle=270,radius=\y1-0.35pt];
+  % legend
+  \node[o,minimum size=0.42cm,inner sep=0pt] (LO) at (4.6,-3.0) {};
+  \node[l,anchor=west] (LOt) at (4.9,-3.0) {owner};
+  \node[k,minimum size=0.42cm,inner sep=0pt] (LM) at (4.6,-3.6) {};
+  \node[l,anchor=west] (LMt) at (4.9,-3.6) {maker};
   % main ring, clockwise
   % ring edges start and end on the node borders (TikZ clips them), same gap everywhere
   \draw[p] (P) to[bend left=38] (D);
@@ -73,10 +80,10 @@
   \draw[s] (C.128) .. controls (-1.35,-1.75) .. (A.205);
   \draw[s] (A.335) .. controls (1.35,-1.75) .. (C.52);
   \node[l,anchor=east] (ln) at (-1.2,-1.05) {not ok};
-  \node[l,anchor=west,text=ls-akzent] (lt) at (1.2,-1.05) {touch-up};
+  \node[l,anchor=west] (lt) at (1.2,-1.05) {touch-up};
   % big change: back to Clarify
   \draw[p,dashed] (A.north) -- (P.south);
-  \node[l,anchor=west] (lg) at (0.12,1.35) {big change:\\re-clarify};
+  \node[l,anchor=west] (lg) at (0.12,1.15) {big change:\\re-clarify};
   % process change: only with "yes"
   \node[r,draw=ls-warn] (J) at (-4.85,-2.2) {\textbf{Proposal}\\[-1pt]{\scriptsize\color{ls-grau}only with \enquote{yes} (5.4)}};
   \draw[p] (B.west) -| node[l,pos=0.75,left] (lp) {process\\change?} (J.north);
@@ -84,7 +91,7 @@
   \lgGerade{A.north}{P.south}
   \path (6.5,0); % symmetric width: diagram sits centred
   \lgPruefe{l1}{P, D, A}\lgPruefe{l2}{D, C}\lgPruefe{l3}{C, B, J}\lgPruefe{l5}{B, P}\lgPruefe{ln}{A, C}\lgPruefe{lt}{A, C}
-  \lgPruefe{lg}{A, P}\lgPruefe{lp}{B, J, l3}\lgPruefe{lj}{P, B}
+  \lgPruefe{lg}{A, P}\lgPruefe{LOt}{l2, C, D}\lgPruefe{LMt}{l2, C}\lgPruefe{lp}{B, J, l3}\lgPruefe{lj}{P, B}
 \end{tikzpicture}\end{Fuellen}
 \end{block}
 
