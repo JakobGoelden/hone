@@ -25,7 +25,7 @@
 \AtBeginDocument{\hyphenpenalty=50\relax}
 \begin{document}
 \lsAnhang[Hone rules for an AI maker (machine-readable)]{hone-llm.md}
-\Kopf{Hone}{Manifesto · v2 · draft}{Five steps for any larger piece of work: documents, templates, code, studying. With AI, with people, or alone on paper.}
+\Kopf{Hone}{Manifesto · v2}{Five steps for any larger piece of work: documents, templates, code, studying. With AI, with people, or alone on paper.}
 
 \begin{block}[Who does what in a run]{Roles}
 \begin{Bloecke}
@@ -127,6 +127,7 @@
 \Punkt{2.1}{Make a backup first}{strict · v1}{Git commit, copy or dated version before every change.}
 \Punkt{2.2}{Work in large blocks}{normal · v1}{Work through, report results; interrupt only for a real decision.}
 \Punkt{2.3}{Note what you notice}{loose · v1}{Problems outside the goal go on a list, not into this run.}
+\Punkt{2.4}{Make several versions}{normal · v1}{The first build and every refine step make several versions (default 3, a 4th only if really good). The owner can switch this off and ask for one.}
 \Exits{→ & 3 Check & all plan steps done\\
 → & 1 Clarify & plan impossible or wrong: restart, work so far is input\\}
 \end{block}
@@ -135,7 +136,7 @@
 \Was{\item A: the maker tests against the criteria and looks at the real result.
 \item B: the owner judges (and may ask a colleague).}
 \Punkt{3.1}{Check A: test it yourself}{strict · v1}{Against criteria and KPIs, look at the actual result (render, run, print).}
-\Punkt{3.2}{Check B: the owner judges}{normal · v1}{What works, what does not? Concrete points, not \enquote{looks fine}.}
+\Punkt{3.2}{Check B: the owner judges}{normal · v2}{First show the result where the owner really looks (big, in the chat, in their own viewer). Then ask: what works, what does not? Concrete points, not \enquote{looks fine}.}
 \Exits{→ & 5 Anchor & all criteria met, owner accepts\\
 → & 4 Refine & anything not ok\\}
 \end{block}
@@ -154,6 +155,7 @@
 small & details, wording, layout, order & 3 Check (touch-up)\\
 big & goal, audience, scope, form or format & 1 Clarify (restart)\\
 \end{tabelle}\end{minipage}\par
+\Punkt{4.3}{Offer: settle shared parts once}{loose · v1}{Only as an offer: when several finished versions (results, not candidates) share parts (texts, Q\&A, contact), offer to settle them once on one sheet before the individual parts.}
 \Exits{↺ & 3 Check & small change (touch-up loop)\\
 → & 1 Clarify & big change: restart, work so far is input\\}
 \end{block}
@@ -168,6 +170,7 @@ big & goal, audience, scope, form or format & 1 Clarify (restart)\\
 \Punkt{5.4}{Propose, don't change}{strict · v1}{Process changes (manifesto, checklists, templates) are proposed and applied only after the owner's \enquote{yes}. Only the owner changes this point.}
 \Unter{5.4.1}{One point per lesson.}{Sharpen or soften exactly one point, version +1.}
 \Punkt{5.5}{Read the log now and then}{loose · v1}{About every 5 runs, look for patterns.}
+\Punkt{5.6}{Offer the hand-over}{loose · v1}{At the end, offer to put the finished file on the clipboard, ready to paste into a chat or mail.}
 \Exits{→ & 1 Clarify & next run, from the new baseline\\
 → & Proposal & process change, waits for \enquote{yes}\\}
 \end{block}

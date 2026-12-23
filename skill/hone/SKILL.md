@@ -98,6 +98,9 @@ Exits:
 - 2.2 Work in large blocks. Report results, not progress. Interrupt only for a
   real decision.
 - 2.3 Problems outside the goal go on a list (feeds phase 5), not into this run.
+- 2.4 Make several versions: the first build and every refine step produce
+  several versions (default 3, a 4th only if really good), unless the owner
+  switches this off and asks for one.
 
 Exits:
 - -> 3 Check: all plan steps done.
@@ -107,8 +110,9 @@ Exits:
 
 - 3.1 Check A (you): every "Done when" met? every KPI measured? result looked at
   (rendered, printed, run)? overflow, empty space, breaks, typos checked?
-- 3.2 Check B (owner): ask what works and what does not. Ask for concrete
-  points.
+- 3.2 Check B (owner): first show the result where the owner really looks
+  (big, in the chat or their own viewer, not just a file link). Then ask what
+  works and what does not. Ask for concrete points.
 
 Exits:
 - -> 5 Anchor: all criteria met and the owner accepts.
@@ -117,6 +121,9 @@ Exits:
 ## Phase 4 Refine
 
 - 4.1 Fix exactly what was criticised; leave accepted parts alone.
+- 4.3 Offer only: when several finished versions (results, not candidates)
+  share parts such as texts, Q&A or contact, offer to settle those once on one
+  sheet first, then the individual parts.
 - 4.2 Judge the size of the change:
 
 | size | examples | continue with |
@@ -142,6 +149,8 @@ Exits:
 - 5.4 Propose process changes only (see hard rule 1). One point per lesson:
   sharpen or soften exactly one point, version +1.
 - 5.5 About every 5 runs, read the log and look for patterns.
+- 5.6 Offer the hand-over: at the end, offer to put the finished file on the
+  clipboard, ready to paste into a chat or mail.
 
 Exits:
 - -> 1 Clarify: next run, from the new baseline.
